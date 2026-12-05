@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  /* Bright Smile Dental — calm teal + deep ink, Tend-style calm */
+  --color-ink-50: #f2f7f7;
+  --color-ink-100: #e0ecec;
+  --color-ink-200: #c2d9d9;
+  --color-ink-300: #9bbfbf;
+  --color-ink-400: #6da1a1;
+  --color-ink-500: #4a8585;
+  --color-ink-600: #386a6a;
+  --color-ink-700: #2d5656;
+  --color-ink-800: #234545;
+  --color-ink-900: #16302f;
+  --color-ink-950: #0b1e1d;
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-sand-50: #fbfaf7;
+  --color-sand-100: #f5f2ea;
+  --color-sand-200: #eae5d6;
+  --color-sun-400: #fbbf24;
+  --color-sun-500: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-sand-50);
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+  color: var(--color-ink-900);
+}
+
+/* --- Scroll reveal --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Gentle float for hero badges --- */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: float-y 8s ease-in-out 1.2s infinite;
+}
+
+/* --- Trust marquee --- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* --- Hero entrance --- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Slight 3D tilt wrapper --- */
+.tilt-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.35s ease;
+}
+.tilt-3d .tilt-layer {
+  transform: translateZ(28px);
+}
+
+/* --- S3 hero: left-to-right dark gradient over the full-width photo ---
+   Dark on the left fading smoothly to clear on the right — no hard edge
+   anywhere. On mobile the overlay stays darker across the whole width so
+   the text stays readable over the bright photo. */
+.hero-s3-gradient {
+  background: linear-gradient(
+    to right,
+    rgba(11, 30, 29, 0.94) 0%,
+    rgba(11, 30, 29, 0.82) 28%,
+    rgba(11, 30, 29, 0.45) 52%,
+    rgba(11, 30, 29, 0.12) 72%,
+    rgba(11, 30, 29, 0) 88%
+  );
+}
+@media (max-width: 1023px) {
+  .hero-s3-gradient {
+    background: linear-gradient(
+      to right,
+      rgba(11, 30, 29, 0.93) 0%,
+      rgba(11, 30, 29, 0.86) 40%,
+      rgba(11, 30, 29, 0.68) 72%,
+      rgba(11, 30, 29, 0.52) 100%
+    );
+  }
+}
+
+/* --- Card hover lift --- */
+.lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 24px 40px -18px rgba(22, 48, 47, 0.25),
+    0 4px 12px -4px rgba(22, 48, 47, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
